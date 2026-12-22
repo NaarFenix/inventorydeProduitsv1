@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Ajoute produit</h1>
+    <form hx-post="/Produits" hx-target="#produits" hx-swap="beforeend">
+        <input name="Name" placeholder="nom de produit" required>
+        <input name="Category" placeholder="Category" required>
+        <input name="Quantity" type="number" placeholder="Quanatity" required>
+        <input name="UnitPrix" type="number" placeholder="unitprix" step="0.01" required>
+        <button type="submit">ajoute</button>
+        
+    </form>
+
+    <h1>Produits</h1>
+        <table>
+            <thead><tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>UnitPrix</th>
+                <th>Action</th>
+            </tr></thead>
+            <tbody id="produits" hx-get="/Produits" hx-trigger="load"></tbody>
+        </table>
+</body>
+</html>
